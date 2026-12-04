@@ -23,7 +23,7 @@ signal game_won
 @onready var camera: Camera3D = $Camera3D
 var ghost: Tower
 var wave_running := false
-var wave_token := 0   # changes when a wave is skipped, so the old one stops spawning
+var wave_token := 0  
 var over := false
 
 func _ready() -> void:
@@ -33,14 +33,12 @@ func _ready() -> void:
 	Game.game_over.connect(_on_game_over)
 	for b in get_tree().get_nodes_in_group("tower_buttons"):
 		b.picked.connect(begin_drag)
-	# Move the castle to the end of the path you drew
 	var castle := get_node_or_null("Castle") as Node3D
 	if castle and _has_path():
 		castle.global_position = path.to_global(
 			path.curve.get_point_position(path.curve.point_count - 1))
 
 func _exit_tree() -> void:
-	# Game is an autoload, so drop our connections when the level closes
 	if Game.castle_damaged.is_connected(_on_castle_damaged):
 		Game.castle_damaged.disconnect(_on_castle_damaged)
 	if Game.game_over.is_connected(_on_game_over):
