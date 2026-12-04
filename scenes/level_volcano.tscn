@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bhvbxg3656vfm"]
+
+[ext_resource type="PackedScene" uid="uid://cokyiyfgig6ir" path="res://scenes/level_grass.tscn" id="1_grass"]
+[ext_resource type="Texture2D" uid="uid://dby0hjmju8f8v" path="res://assets/level_volcano.png" id="2_tex"]
+[ext_resource type="AudioStream" uid="uid://88wlee01dug" path="res://assets/sounds/Volcanno_1 (3).wav" id="3_music"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_volcano"]
+shading_mode = 0
+albedo_texture = ExtResource("2_tex")
+
+[sub_resource type="Curve3D" id="Curve3D_volcano"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -17.6, 0, -2.912, 0, 0, 0, 0.884, 0, 0, -6.08, 0, -2.912, 0, 0, -0.884, 0, 0, 0, -4.48, 0, -1.312, 0, 0, 0, 0, 0, 0.884, -4.48, 0, 0.896, -0.884, 0, 0, 0, 0, 0, -2.88, 0, 2.496, 0, 0, 0, 0.884, 0, 0, 1.12, 0, 2.496, 0, 0, 0.884, 0, 0, 0, 2.72, 0, 0.896, 0, 0, 0, 0, 0, -0.884, 2.72, 0, -4.224, -0.884, 0, 0, 0, 0, 0, 4.32, 0, -5.824, 0, 0, 0, 0.884, 0, 0, 9.92, 0, -5.824, 0, 0, -0.884, 0, 0, 0, 11.52, 0, -4.224, 0, 0, 0, 0, 0, 0, 11.52, 0, 2.912),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 12
+
+[sub_resource type="StandardMaterial3D" id="Stone_edge"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.14, 0.1, 0.11, 1)
+
+[sub_resource type="Gradient" id="Stone_grad"]
+colors = PackedColorArray(0.4, 0.36, 0.38, 1, 0.5, 0.45, 0.46, 1)
+
+[sub_resource type="FastNoiseLite" id="Stone_noise"]
+frequency = 0.04
+
+[sub_resource type="NoiseTexture2D" id="Stone_tex"]
+noise = SubResource("Stone_noise")
+color_ramp = SubResource("Stone_grad")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="Stone_mat"]
+cull_mode = 2
+shading_mode = 0
+albedo_texture = SubResource("Stone_tex")
+uv1_scale = Vector3(0.12, 0.12, 0.12)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[node name="LevelVolcano" unique_id=921760511 instance=ExtResource("1_grass")]
+starting_money = 250
+difficulty_hp_mult = 1.3
+
+[node name="DirectionalLight3D" parent="." index="1" unique_id=1561596798]
+light_color = Color(1, 0.78, 0.6, 1)
+
+[node name="Ground" parent="." index="3" unique_id=316401512]
+surface_material_override/0 = SubResource("Mat_volcano")
+
+[node name="Path3D" parent="." index="4" unique_id=2068344873]
+curve = SubResource("Curve3D_volcano")
+
+[node name="RoadEdge" parent="." index="5" unique_id=1632131272]
+material = SubResource("Stone_edge")
+
+[node name="Road" parent="." index="6" unique_id=1423683047]
+material = SubResource("Stone_mat")
+
+[node name="Music" parent="." index="9" unique_id=530340163]
+stream = ExtResource("3_music")

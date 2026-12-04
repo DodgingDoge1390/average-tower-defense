@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bgnncgcs6d16c"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_base.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://b5iemku02py8s" path="res://scripts/model_anim.gd" id="2_anim"]
+[ext_resource type="PackedScene" uid="uid://c86dv5txd8rxy" path="res://assets/models/enemies/Demon.gltf" id="3_model"]
+
+[node name="Enemy" unique_id=703413321 instance=ExtResource("1_base")]
+
+[node name="Visual" type="Node3D" parent="." index="4" unique_id=13125483]
+transform = Transform3D(-0.42, 0, 0, 0, 0.42, 0, 0, 0, -0.42, 0, 0, 0)
+script = ExtResource("2_anim")
+tint = Color(1, 0.1, 0.1, 0.45)
+
+[node name="Model" parent="Visual" index="0" unique_id=295985425 instance=ExtResource("3_model")]
+
+[connection signal="died" from="." to="Visual" method="on_died"]
+[connection signal="hurt" from="." to="Visual" method="on_hurt"]

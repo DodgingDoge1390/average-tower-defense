@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/towers/tower_base.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/model_anim.gd" id="2_anim"]
+[ext_resource type="PackedScene" path="res://assets/models/towers/character-alien.glb" id="3_model"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/magic_projectile.tscn" id="4_proj"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_r"]
+radius = 6.0
+
+[node name="Tower" instance=ExtResource("1_base")]
+cost = 350
+damage = 20.0
+shots_per_second = 1.0
+projectile_scene = ExtResource("4_proj")
+
+[node name="CollisionShape3D" parent="RangeArea"]
+shape = SubResource("SphereShape3D_r")
+
+[node name="Visual" type="Node3D" parent="."]
+transform = Transform3D(-2.4, 0, 0, 0, 2.4, 0, 0, 0, -2.4, 0, 0, 0)
+script = ExtResource("2_anim")
+loop_animation = "idle"
+hurt_animation = ""
+death_animation = ""
+attack_animation = "holding-both-shoot"
+
+[node name="Model" parent="Visual" instance=ExtResource("3_model")]
+
+[connection signal="fired" from="." to="Visual" method="on_attack"]

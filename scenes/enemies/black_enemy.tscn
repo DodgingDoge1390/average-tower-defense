@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_base.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/model_anim.gd" id="2_anim"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/Ninja.gltf" id="3_model"]
+
+[node name="Enemy" instance=ExtResource("1_base")]
+max_health = 50.0
+speed = 1.5
+reward = 25
+
+[node name="Visual" type="Node3D" parent="."]
+transform = Transform3D(-0.42, 0, 0, 0, 0.42, 0, 0, 0, -0.42, 0, 0, 0)
+script = ExtResource("2_anim")
+loop_animation = "walk"
+hurt_animation = "hit"
+death_animation = "death"
+tint = Color(0.02, 0.02, 0.02, 0.6)
+
+[node name="Model" parent="Visual" instance=ExtResource("3_model")]
+
+[connection signal="hurt" from="." to="Visual" method="on_hurt"]
+[connection signal="died" from="." to="Visual" method="on_died"]

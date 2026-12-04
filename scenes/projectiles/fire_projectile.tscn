@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/projectile.gd" id="1_p"]
+
+[sub_resource type="Gradient" id="Gradient_glow"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_glow"]
+gradient = SubResource("Gradient_glow")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Projectile" type="Node3D"]
+script = ExtResource("1_p")
+speed = 12.0
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+modulate = Color(1, 0.45, 0.1, 1)
+pixel_size = 0.02
+billboard = 1
+texture = SubResource("Tex_glow")
