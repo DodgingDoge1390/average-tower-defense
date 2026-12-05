@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cokyiyfgig6ir"]
+
+[ext_resource type="Script" uid="uid://cv4qg5ytrcso4" path="res://scripts/level.gd" id="1_8mdij"]
+[ext_resource type="Texture2D" uid="uid://b5nu6r67k1prj" path="res://assets/level_grass.jpg" id="2_lj7bc"]
+[ext_resource type="Script" uid="uid://ei8x8ervmp7a" path="res://scripts/hud.gd" id="3_g5xey"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sifw3"]
+size = Vector2(32, 20.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sifw3"]
+shading_mode = 0
+albedo_texture = ExtResource("2_lj7bc")
+
+[sub_resource type="Curve3D" id="Curve3D_ogjel"]
+
+[node name="LevelGrass" type="Node3D" unique_id=1973707568]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 20, 12)
+script = ExtResource("1_8mdij")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2133050037]
+projection = 1
+current = true
+fov = 37.849285
+size = 18.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=695105515]
+transform = Transform3D(0.8660254, 0.38302222, -0.32139382, 0, 0.64278764, 0.76604444, 0.5, -0.66341394, 0.5566704, 0, 0, 0)
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=1484455069]
+mesh = SubResource("PlaneMesh_sifw3")
+surface_material_override/0 = SubResource("StandardMaterial3D_sifw3")
+
+[node name="Path3D" type="Path3D" parent="." unique_id=2105340950]
+curve = SubResource("Curve3D_ogjel")
+
+[node name="Castle" type="Node3D" parent="." unique_id=669486096]
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=22561306]
+script = ExtResource("3_g5xey")

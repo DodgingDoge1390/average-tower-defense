@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ceyw78rgqskh1"]
+
+[ext_resource type="Script" uid="uid://dhmg13j1yrkkv" path="res://scripts/enemy.gd" id="1_enemy"]
+[ext_resource type="AudioStream" uid="uid://dhrrao5ttjkqh" path="res://assets/sounds/Enemy_defeat_Done.wav" id="2_death"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hit"]
+radius = 0.6
+
+[sub_resource type="Gradient" id="Gradient_shadow"]
+colors = PackedColorArray(0, 0, 0, 0.45, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_shadow"]
+gradient = SubResource("Gradient_shadow")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Enemy" type="PathFollow3D" unique_id=1167854588]
+rotation_mode = 4
+loop = false
+script = ExtResource("1_enemy")
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=1944368061]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=2000091848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("SphereShape3D_hit")
+
+[node name="Shadow" type="Sprite3D" parent="." unique_id=1983110275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+pixel_size = 0.02
+axis = 1
+texture = SubResource("Tex_shadow")
+
+[node name="DeathSound" type="AudioStreamPlayer3D" parent="." unique_id=1625660253]
+stream = ExtResource("2_death")
+attenuation_model = 3
+
+[connection signal="died" from="." to="DeathSound" method="play"]

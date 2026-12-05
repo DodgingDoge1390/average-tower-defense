@@ -1,0 +1,1158 @@
+[gd_scene format=3 uid="uid://cokyiyfgig6ir"]
+
+[ext_resource type="FontFile" uid="uid://ds7e5og5t0v7p" path="res://assets/fonts/ThaleahFat.ttf" id="15_72rpf"]
+[ext_resource type="Script" uid="uid://d1r2l2q6s6yjr" path="res://scripts/tower_button.gd" id="btn"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/black_enemy.tscn" id="e_black"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/blue_enemy.tscn" id="e_blue"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss_enemy.tscn" id="e_boss"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/purple_enemy.tscn" id="e_purple"]
+[ext_resource type="PackedScene" uid="uid://bgnncgcs6d16c" path="res://scenes/enemies/red_enemy.tscn" id="e_red"]
+[ext_resource type="Script" uid="uid://ei8x8ervmp7a" path="res://scripts/hud.gd" id="hud"]
+[ext_resource type="Script" uid="uid://cv4qg5ytrcso4" path="res://scripts/level.gd" id="lvl"]
+[ext_resource type="Script" uid="uid://cvgit72brl3nx" path="res://scripts/spawn_group.gd" id="sg"]
+[ext_resource type="AudioStream" uid="uid://d32012q7p0os2" path="res://assets/sounds/Lose_1.wav" id="s_lose"]
+[ext_resource type="AudioStream" uid="uid://dn6wcpu7gs6no" path="res://assets/sounds/Grass_1.wav" id="s_music"]
+[ext_resource type="AudioStream" uid="uid://b1dwghcjpowp1" path="res://assets/sounds/placing_tower.wav" id="s_place"]
+[ext_resource type="AudioStream" uid="uid://e5rolq4x8tsd" path="res://assets/sounds/Victory_1.wav" id="s_win"]
+[ext_resource type="Texture2D" uid="uid://b5nu6r67k1prj" path="res://assets/level_grass.jpg" id="tex"]
+[ext_resource type="PackedScene" path="res://scenes/towers/arrow_tower.tscn" id="t_arrow"]
+[ext_resource type="PackedScene" path="res://scenes/towers/fire_tower.tscn" id="t_fire"]
+[ext_resource type="PackedScene" path="res://scenes/towers/juggernaut_tower.tscn" id="t_jug"]
+[ext_resource type="PackedScene" path="res://scenes/towers/wizard_tower.tscn" id="t_wizard"]
+[ext_resource type="Script" uid="uid://btnjdgn8qi1l4" path="res://scripts/wave_data.gd" id="wd"]
+
+[sub_resource type="Resource" id="Group_1_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 7
+delay = 0.88
+
+[sub_resource type="Resource" id="Wave_1"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_1_0")])
+
+[sub_resource type="Resource" id="Group_2_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 9
+delay = 0.86
+
+[sub_resource type="Resource" id="Wave_2"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_2_0")])
+hp_mult = 1.08
+
+[sub_resource type="Resource" id="Group_3_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 11
+delay = 0.84
+
+[sub_resource type="Resource" id="Group_3_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 2
+delay = 0.74
+
+[sub_resource type="Resource" id="Wave_3"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_3_0"), SubResource("Group_3_1")])
+hp_mult = 1.16
+
+[sub_resource type="Resource" id="Group_4_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 13
+delay = 0.82
+
+[sub_resource type="Resource" id="Group_4_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 3
+delay = 0.72
+
+[sub_resource type="Resource" id="Wave_4"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_4_0"), SubResource("Group_4_1")])
+hp_mult = 1.24
+
+[sub_resource type="Resource" id="Group_5_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 15
+
+[sub_resource type="Resource" id="Group_5_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 4
+delay = 0.7
+
+[sub_resource type="Resource" id="Wave_5"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_5_0"), SubResource("Group_5_1")])
+hp_mult = 1.32
+
+[sub_resource type="Resource" id="Group_6_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 17
+delay = 0.78
+
+[sub_resource type="Resource" id="Group_6_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+delay = 0.68
+
+[sub_resource type="Resource" id="Group_6_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 2
+delay = 1.0
+
+[sub_resource type="Resource" id="Wave_6"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_6_0"), SubResource("Group_6_1"), SubResource("Group_6_2")])
+hp_mult = 1.4
+
+[sub_resource type="Resource" id="Group_7_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 19
+delay = 0.76
+
+[sub_resource type="Resource" id="Group_7_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 6
+delay = 0.66
+
+[sub_resource type="Resource" id="Group_7_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 2
+delay = 1.0
+
+[sub_resource type="Resource" id="Wave_7"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_7_0"), SubResource("Group_7_1"), SubResource("Group_7_2")])
+hp_mult = 1.48
+
+[sub_resource type="Resource" id="Group_8_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 21
+delay = 0.74
+
+[sub_resource type="Resource" id="Group_8_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 7
+delay = 0.64
+
+[sub_resource type="Resource" id="Group_8_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 3
+delay = 1.0
+
+[sub_resource type="Resource" id="Wave_8"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_8_0"), SubResource("Group_8_1"), SubResource("Group_8_2")])
+hp_mult = 1.56
+
+[sub_resource type="Resource" id="Group_9_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 23
+delay = 0.72
+
+[sub_resource type="Resource" id="Group_9_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 8
+delay = 0.62
+
+[sub_resource type="Resource" id="Group_9_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 3
+delay = 1.0
+
+[sub_resource type="Resource" id="Wave_9"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_9_0"), SubResource("Group_9_1"), SubResource("Group_9_2")])
+hp_mult = 1.64
+
+[sub_resource type="Resource" id="Group_10_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 25
+delay = 0.7
+
+[sub_resource type="Resource" id="Group_10_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 9
+delay = 0.6
+
+[sub_resource type="Resource" id="Group_10_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 4
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_10_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 1
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_10"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_10_0"), SubResource("Group_10_1"), SubResource("Group_10_2"), SubResource("Group_10_3")])
+hp_mult = 1.72
+
+[sub_resource type="Resource" id="Group_11_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 27
+delay = 0.68
+
+[sub_resource type="Resource" id="Group_11_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 10
+delay = 0.58
+
+[sub_resource type="Resource" id="Group_11_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 4
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_11_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 2
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_11"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_11_0"), SubResource("Group_11_1"), SubResource("Group_11_2"), SubResource("Group_11_3")])
+hp_mult = 1.8
+
+[sub_resource type="Resource" id="Group_12_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.66
+
+[sub_resource type="Resource" id="Group_12_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 11
+delay = 0.56
+
+[sub_resource type="Resource" id="Group_12_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_12_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 2
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_12"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_12_0"), SubResource("Group_12_1"), SubResource("Group_12_2"), SubResource("Group_12_3")])
+hp_mult = 1.88
+
+[sub_resource type="Resource" id="Group_13_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.64
+
+[sub_resource type="Resource" id="Group_13_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 12
+delay = 0.54
+
+[sub_resource type="Resource" id="Group_13_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_13_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 2
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_13"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_13_0"), SubResource("Group_13_1"), SubResource("Group_13_2"), SubResource("Group_13_3")])
+hp_mult = 1.96
+
+[sub_resource type="Resource" id="Group_14_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.62
+
+[sub_resource type="Resource" id="Group_14_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 13
+delay = 0.52
+
+[sub_resource type="Resource" id="Group_14_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 6
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_14_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 3
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_14"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_14_0"), SubResource("Group_14_1"), SubResource("Group_14_2"), SubResource("Group_14_3")])
+hp_mult = 2.04
+
+[sub_resource type="Resource" id="Group_15_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.6
+
+[sub_resource type="Resource" id="Group_15_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 14
+delay = 0.5
+
+[sub_resource type="Resource" id="Group_15_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 6
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_15_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 3
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_15"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_15_0"), SubResource("Group_15_1"), SubResource("Group_15_2"), SubResource("Group_15_3")])
+hp_mult = 2.12
+
+[sub_resource type="Resource" id="Group_16_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.58
+
+[sub_resource type="Resource" id="Group_16_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 15
+delay = 0.48
+
+[sub_resource type="Resource" id="Group_16_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 7
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_16_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 3
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_16"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_16_0"), SubResource("Group_16_1"), SubResource("Group_16_2"), SubResource("Group_16_3")])
+hp_mult = 2.2
+
+[sub_resource type="Resource" id="Group_17_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.56
+
+[sub_resource type="Resource" id="Group_17_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 16
+delay = 0.46
+
+[sub_resource type="Resource" id="Group_17_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 7
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_17_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 4
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_17"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_17_0"), SubResource("Group_17_1"), SubResource("Group_17_2"), SubResource("Group_17_3")])
+hp_mult = 2.28
+
+[sub_resource type="Resource" id="Group_18_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.54
+
+[sub_resource type="Resource" id="Group_18_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 16
+delay = 0.44
+
+[sub_resource type="Resource" id="Group_18_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 8
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_18_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 4
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_18"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_18_0"), SubResource("Group_18_1"), SubResource("Group_18_2"), SubResource("Group_18_3")])
+hp_mult = 2.36
+
+[sub_resource type="Resource" id="Group_19_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.52
+
+[sub_resource type="Resource" id="Group_19_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 16
+delay = 0.42
+
+[sub_resource type="Resource" id="Group_19_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 8
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_19_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 4
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_19"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_19_0"), SubResource("Group_19_1"), SubResource("Group_19_2"), SubResource("Group_19_3")])
+hp_mult = 2.44
+
+[sub_resource type="Resource" id="Group_20_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.5
+
+[sub_resource type="Resource" id="Group_20_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 16
+delay = 0.4
+
+[sub_resource type="Resource" id="Group_20_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 9
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_20_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_20"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_20_0"), SubResource("Group_20_1"), SubResource("Group_20_2"), SubResource("Group_20_3")])
+hp_mult = 2.52
+
+[sub_resource type="Resource" id="Group_21_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.48
+
+[sub_resource type="Resource" id="Group_21_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 16
+delay = 0.38
+
+[sub_resource type="Resource" id="Group_21_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 9
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_21_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_21"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_21_0"), SubResource("Group_21_1"), SubResource("Group_21_2"), SubResource("Group_21_3")])
+hp_mult = 2.6
+
+[sub_resource type="Resource" id="Group_22_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.46
+
+[sub_resource type="Resource" id="Group_22_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 16
+delay = 0.36
+
+[sub_resource type="Resource" id="Group_22_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 10
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_22_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_22"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_22_0"), SubResource("Group_22_1"), SubResource("Group_22_2"), SubResource("Group_22_3")])
+hp_mult = 2.68
+
+[sub_resource type="Resource" id="Group_23_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.44
+
+[sub_resource type="Resource" id="Group_23_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 16
+delay = 0.34
+
+[sub_resource type="Resource" id="Group_23_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 10
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_23_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 6
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_23"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_23_0"), SubResource("Group_23_1"), SubResource("Group_23_2"), SubResource("Group_23_3")])
+hp_mult = 2.76
+
+[sub_resource type="Resource" id="Group_24_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.42
+
+[sub_resource type="Resource" id="Group_24_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 16
+delay = 0.32
+
+[sub_resource type="Resource" id="Group_24_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 10
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_24_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 6
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_24"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_24_0"), SubResource("Group_24_1"), SubResource("Group_24_2"), SubResource("Group_24_3")])
+hp_mult = 2.84
+
+[sub_resource type="Resource" id="Group_25_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.4
+
+[sub_resource type="Resource" id="Group_25_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 16
+delay = 0.3
+
+[sub_resource type="Resource" id="Group_25_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 10
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_25_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 6
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_25"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_25_0"), SubResource("Group_25_1"), SubResource("Group_25_2"), SubResource("Group_25_3")])
+hp_mult = 2.92
+
+[sub_resource type="Resource" id="Group_26_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.38
+
+[sub_resource type="Resource" id="Group_26_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 16
+delay = 0.28
+
+[sub_resource type="Resource" id="Group_26_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 10
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_26_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 7
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_26"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_26_0"), SubResource("Group_26_1"), SubResource("Group_26_2"), SubResource("Group_26_3")])
+hp_mult = 3.0
+
+[sub_resource type="Resource" id="Group_27_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.36
+
+[sub_resource type="Resource" id="Group_27_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 16
+delay = 0.26
+
+[sub_resource type="Resource" id="Group_27_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 10
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_27_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 7
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_27"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_27_0"), SubResource("Group_27_1"), SubResource("Group_27_2"), SubResource("Group_27_3")])
+hp_mult = 3.08
+
+[sub_resource type="Resource" id="Group_28_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.34
+
+[sub_resource type="Resource" id="Group_28_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 16
+delay = 0.25
+
+[sub_resource type="Resource" id="Group_28_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 10
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_28_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 7
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_28"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_28_0"), SubResource("Group_28_1"), SubResource("Group_28_2"), SubResource("Group_28_3")])
+hp_mult = 3.16
+
+[sub_resource type="Resource" id="Group_29_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 28
+delay = 0.32
+
+[sub_resource type="Resource" id="Group_29_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_blue")
+count = 16
+delay = 0.25
+
+[sub_resource type="Resource" id="Group_29_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 10
+delay = 1.0
+
+[sub_resource type="Resource" id="Group_29_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 8
+delay = 1.2
+
+[sub_resource type="Resource" id="Wave_29"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_29_0"), SubResource("Group_29_1"), SubResource("Group_29_2"), SubResource("Group_29_3")])
+hp_mult = 3.24
+
+[sub_resource type="Resource" id="Group_30_0"]
+script = ExtResource("sg")
+enemy = ExtResource("e_red")
+count = 20
+delay = 0.3
+
+[sub_resource type="Resource" id="Group_30_1"]
+script = ExtResource("sg")
+enemy = ExtResource("e_purple")
+count = 8
+delay = 0.6
+
+[sub_resource type="Resource" id="Group_30_2"]
+script = ExtResource("sg")
+enemy = ExtResource("e_black")
+count = 6
+
+[sub_resource type="Resource" id="Group_30_3"]
+script = ExtResource("sg")
+enemy = ExtResource("e_boss")
+count = 1
+delay = 1.0
+
+[sub_resource type="Resource" id="Wave_30"]
+script = ExtResource("wd")
+groups = Array[ExtResource("sg")]([SubResource("Group_30_0"), SubResource("Group_30_1"), SubResource("Group_30_2"), SubResource("Group_30_3")])
+hp_mult = 3.32
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.1, 0.1, 0.12, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(32, 20.8)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground"]
+shading_mode = 0
+albedo_texture = ExtResource("tex")
+
+[sub_resource type="Curve3D" id="Curve3D_road"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -17.6, 0, -3.952, 0, 0, 0, 0.884, 0, 0, -8.64, 0, -3.952, 0, 0, -0.884, 0, 0, 0, -7.04, 0, -2.352, 0, 0, 0, 0, 0, 0.884, -7.04, 0, 2.352, -0.884, 0, 0, 0, 0, 0, -5.44, 0, 3.952, 0, 0, 0, 0.884, 0, 0, -0.96, 0, 3.952, 0, 0, 0.884, 0, 0, 0, 0.64, 0, 2.352, 0, 0, 0, 0, 0, -0.884, 0.64, 0, -3.392, -0.884, 0, 0, 0, 0, 0, 2.24, 0, -4.992, 0, 0, 0, 0.884, 0, 0, 6.08, 0, -4.992, 0, 0, -0.884, 0, 0, 0, 7.68, 0, -3.392, 0, 0, 0, 0, 0, 0.884, 7.68, 0, 1.52, -0.884, 0, 0, 0, 0, 0, 9.28, 0, 3.12, 0, 0, 0, 0, 0, 0, 12.48, 0, 3.12),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 14
+
+[sub_resource type="StandardMaterial3D" id="Road_edge"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.48, 0.34, 0.19, 1)
+
+[sub_resource type="Gradient" id="Road_grad"]
+colors = PackedColorArray(0.8, 0.64, 0.4, 1, 0.9, 0.74, 0.48, 1)
+
+[sub_resource type="FastNoiseLite" id="Road_noise"]
+frequency = 0.04
+
+[sub_resource type="NoiseTexture2D" id="Road_tex"]
+noise = SubResource("Road_noise")
+color_ramp = SubResource("Road_grad")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="Road_mat"]
+cull_mode = 2
+shading_mode = 0
+albedo_texture = SubResource("Road_tex")
+uv1_scale = Vector3(0.12, 0.12, 0.12)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone"]
+albedo_color = Color(0.5, 0.48, 0.47, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_roof"]
+albedo_color = Color(0.78, 0.22, 0.2, 1)
+
+[sub_resource type="Theme" id="Theme_oa1go"]
+default_font = ExtResource("15_72rpf")
+
+[sub_resource type="Theme" id="Theme_lgwnu"]
+default_font = ExtResource("15_72rpf")
+
+[sub_resource type="Theme" id="Theme_tbmy8"]
+default_font = ExtResource("15_72rpf")
+default_font_size = 26
+
+[sub_resource type="Theme" id="Theme_jk1qb"]
+default_font = ExtResource("15_72rpf")
+
+[sub_resource type="Theme" id="Theme_5dd4i"]
+default_font = ExtResource("15_72rpf")
+
+[node name="LevelGrass" type="Node3D" unique_id=35128729]
+script = ExtResource("lvl")
+starting_money = 250
+waves = Array[ExtResource("wd")]([SubResource("Wave_1"), SubResource("Wave_2"), SubResource("Wave_3"), SubResource("Wave_4"), SubResource("Wave_5"), SubResource("Wave_6"), SubResource("Wave_7"), SubResource("Wave_8"), SubResource("Wave_9"), SubResource("Wave_10"), SubResource("Wave_11"), SubResource("Wave_12"), SubResource("Wave_13"), SubResource("Wave_14"), SubResource("Wave_15"), SubResource("Wave_16"), SubResource("Wave_17"), SubResource("Wave_18"), SubResource("Wave_19"), SubResource("Wave_20"), SubResource("Wave_21"), SubResource("Wave_22"), SubResource("Wave_23"), SubResource("Wave_24"), SubResource("Wave_25"), SubResource("Wave_26"), SubResource("Wave_27"), SubResource("Wave_28"), SubResource("Wave_29"), SubResource("Wave_30")])
+difficulty_hp_mult = 2.0
+path_clearance = 1.9
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1164734125]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.8660254, 0, -0.8660254, 0.5, 0, 20, 11.547005)
+projection = 1
+current = true
+size = 18.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1561596798]
+transform = Transform3D(0.8660254, 0.38302222, -0.32139382, 0, 0.64278764, 0.76604444, 0.5, -0.66341394, 0.5566704, 0, 6, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1706491721]
+environment = SubResource("Env")
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=316401512]
+mesh = SubResource("PlaneMesh_ground")
+surface_material_override/0 = SubResource("Mat_ground")
+
+[node name="Path3D" type="Path3D" parent="." unique_id=2068344873]
+curve = SubResource("Curve3D_road")
+
+[node name="RoadEdge" type="CSGPolygon3D" parent="." unique_id=1632131272]
+cast_shadow = 0
+polygon = PackedVector2Array(-1.4, 0, -1.4, 0.015, 1.4, 0.015, 1.4, 0)
+mode = 2
+path_node = NodePath("../Path3D")
+path_interval_type = 0
+path_interval = 0.2
+path_simplify_angle = 0.0
+path_rotation = 1
+path_rotation_accurate = false
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Road_edge")
+
+[node name="Road" type="CSGPolygon3D" parent="." unique_id=1423683047]
+cast_shadow = 0
+polygon = PackedVector2Array(-1.15, 0, -1.15, 0.03, 1.15, 0.03, 1.15, 0)
+mode = 2
+path_node = NodePath("../Path3D")
+path_interval_type = 0
+path_interval = 0.2
+path_simplify_angle = 0.0
+path_rotation = 1
+path_rotation_accurate = false
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Road_mat")
+
+[node name="Castle" type="Node3D" parent="." unique_id=1719475485]
+
+[node name="Placeholder" type="Node3D" parent="Castle" unique_id=1033874121]
+
+[node name="Keep" type="CSGBox3D" parent="Castle/Placeholder" unique_id=822177024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+size = Vector3(2.1, 1.5, 2.1)
+material = SubResource("Mat_stone")
+
+[node name="Tower1" type="CSGCylinder3D" parent="Castle/Placeholder" unique_id=227832646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 1.1, -1.05)
+radius = 0.42
+height = 2.2
+sides = 12
+material = SubResource("Mat_stone")
+
+[node name="Roof1" type="CSGCylinder3D" parent="Castle/Placeholder" unique_id=1129218114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 2.6, -1.05)
+radius = 0.55
+height = 0.8
+sides = 12
+cone = true
+material = SubResource("Mat_roof")
+
+[node name="Tower2" type="CSGCylinder3D" parent="Castle/Placeholder" unique_id=774664049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 1.1, -1.05)
+radius = 0.42
+height = 2.2
+sides = 12
+material = SubResource("Mat_stone")
+
+[node name="Roof2" type="CSGCylinder3D" parent="Castle/Placeholder" unique_id=835602572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 2.6, -1.05)
+radius = 0.55
+height = 0.8
+sides = 12
+cone = true
+material = SubResource("Mat_roof")
+
+[node name="Tower3" type="CSGCylinder3D" parent="Castle/Placeholder" unique_id=1250870513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 1.1, 1.05)
+radius = 0.42
+height = 2.2
+sides = 12
+material = SubResource("Mat_stone")
+
+[node name="Roof3" type="CSGCylinder3D" parent="Castle/Placeholder" unique_id=793206011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 2.6, 1.05)
+radius = 0.55
+height = 0.8
+sides = 12
+cone = true
+material = SubResource("Mat_roof")
+
+[node name="Tower4" type="CSGCylinder3D" parent="Castle/Placeholder" unique_id=752396604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 1.1, 1.05)
+radius = 0.42
+height = 2.2
+sides = 12
+material = SubResource("Mat_stone")
+
+[node name="Roof4" type="CSGCylinder3D" parent="Castle/Placeholder" unique_id=1155212489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 2.6, 1.05)
+radius = 0.55
+height = 0.8
+sides = 12
+cone = true
+material = SubResource("Mat_roof")
+
+[node name="Decor" type="Node3D" parent="." unique_id=1553133063]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=530340163]
+stream = ExtResource("s_music")
+autoplay = true
+
+[node name="Sounds" type="Node" parent="." unique_id=1912545601]
+process_mode = 3
+
+[node name="PlaceSound" type="AudioStreamPlayer" parent="Sounds" unique_id=673199030]
+stream = ExtResource("s_place")
+volume_db = 15.917
+pitch_scale = 4.0
+
+[node name="GameOverSound" type="AudioStreamPlayer" parent="Sounds" unique_id=286446174]
+stream = ExtResource("s_lose")
+
+[node name="VictorySound" type="AudioStreamPlayer" parent="Sounds" unique_id=769263371]
+stream = ExtResource("s_win")
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=1089689020]
+process_mode = 3
+script = ExtResource("hud")
+
+[node name="TopBar" type="HBoxContainer" parent="Hud" unique_id=1325648253]
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 700.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme = SubResource("Theme_oa1go")
+theme_override_constants/separation = 36
+
+[node name="MoneyLabel" type="Label" parent="Hud/TopBar" unique_id=1376070572]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "$ 0"
+
+[node name="HealthLabel" type="Label" parent="Hud/TopBar" unique_id=1367573197]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "Castle: 100"
+
+[node name="WaveLabel" type="Label" parent="Hud/TopBar" unique_id=1853774340]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "Wave 0 / 30"
+
+[node name="MenuButton" type="Button" parent="Hud" unique_id=2118948398]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -116.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 52.0
+grow_horizontal = 0
+theme = SubResource("Theme_lgwnu")
+text = "Menu"
+
+[node name="TowerBar" type="HBoxContainer" parent="Hud" unique_id=31328171]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -88.0
+offset_right = 808.0
+offset_bottom = -16.0
+grow_vertical = 0
+theme = SubResource("Theme_tbmy8")
+theme_override_constants/separation = 8
+
+[node name="ArrowButton" type="Button" parent="Hud/TowerBar" unique_id=737829300]
+custom_minimum_size = Vector2(120, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+script = ExtResource("btn")
+tower_scene = ExtResource("t_arrow")
+
+[node name="FireButton" type="Button" parent="Hud/TowerBar" unique_id=333124531]
+custom_minimum_size = Vector2(120, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+script = ExtResource("btn")
+tower_scene = ExtResource("t_fire")
+
+[node name="WizardButton" type="Button" parent="Hud/TowerBar" unique_id=588735541]
+custom_minimum_size = Vector2(120, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+script = ExtResource("btn")
+tower_scene = ExtResource("t_wizard")
+
+[node name="JuggernautButton" type="Button" parent="Hud/TowerBar" unique_id=1106733194]
+custom_minimum_size = Vector2(120, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+script = ExtResource("btn")
+tower_scene = ExtResource("t_jug")
+
+[node name="StartWaveButton" type="Button" parent="Hud/TowerBar" unique_id=1206925930]
+custom_minimum_size = Vector2(140, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Start Wave"
+
+[node name="SkipWaveButton" type="Button" parent="Hud/TowerBar" unique_id=2118925299]
+custom_minimum_size = Vector2(120, 72)
+layout_mode = 2
+tooltip_text = "Testing: end the current wave, or skip the next one"
+theme_override_font_sizes/font_size = 18
+text = "Skip Wave"
+
+[node name="GameOverLabel" type="Label" parent="Hud" unique_id=61600769]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -90.0
+offset_right = 450.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_jk1qb")
+theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 96
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VictoryLabel" type="Label" parent="Hud" unique_id=1463291751]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -90.0
+offset_right = 450.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_5dd4i")
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 96
+text = "YOU WIN!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="game_lost" from="." to="Sounds/GameOverSound" method="play"]
+[connection signal="game_lost" from="." to="Hud/GameOverLabel" method="show"]
+[connection signal="game_won" from="." to="Sounds/VictorySound" method="play"]
+[connection signal="game_won" from="." to="Hud/VictoryLabel" method="show"]
+[connection signal="tower_placed" from="." to="Sounds/PlaceSound" method="play"]
+[connection signal="finished" from="Music" to="Music" method="play"]
+[connection signal="pressed" from="Hud/MenuButton" to="." method="go_to_menu"]
+[connection signal="pressed" from="Hud/TowerBar/StartWaveButton" to="." method="start_wave"]
+[connection signal="pressed" from="Hud/TowerBar/SkipWaveButton" to="." method="skip_wave"]

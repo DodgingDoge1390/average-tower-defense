@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://d2did4nf5hyk3"]
+
+[ext_resource type="PackedScene" path="res://scenes/towers/tower_base.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://b5iemku02py8s" path="res://scripts/model_anim.gd" id="2_anim"]
+[ext_resource type="PackedScene" uid="uid://d27noahhn4jln" path="res://assets/models/towers/character-soldier.glb" id="3_model"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/arrow_projectile.tscn" id="4_proj"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_r"]
+radius = 5.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_osvpq"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.3)
+
+[node name="Tower" unique_id=1188918304 instance=ExtResource("1_base")]
+damage = 0.0
+projectile_scene = ExtResource("4_proj")
+
+[node name="CollisionShape3D" parent="RangeArea" index="0"]
+shape = SubResource("SphereShape3D_r")
+
+[node name="RangeRing" parent="." index="2"]
+surface_material_override/0 = SubResource("StandardMaterial3D_osvpq")
+
+[node name="Visual" type="Node3D" parent="." index="5" unique_id=1419659052]
+transform = Transform3D(-2.4, 0, 0, 0, 2.4, 0, 0, 0, -2.4, 0, 0, 0)
+script = ExtResource("2_anim")
+loop_animation = "idle"
+hurt_animation = ""
+death_animation = ""
+attack_animation = "holding-right-shoot"
+
+[node name="Model" parent="Visual" index="0" unique_id=1360872642 instance=ExtResource("3_model")]
+
+[connection signal="fired" from="." to="Visual" method="on_attack"]
