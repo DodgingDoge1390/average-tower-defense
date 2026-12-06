@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cokyiyfgig6ir"]
 
+[ext_resource type="FontFile" uid="uid://ds7e5og5t0v7p" path="res://assets/fonts/ThaleahFat.ttf" id="15_72rpf"]
 [ext_resource type="Script" uid="uid://d1r2l2q6s6yjr" path="res://scripts/tower_button.gd" id="btn"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/black_enemy.tscn" id="e_black"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/blue_enemy.tscn" id="e_blue"]
@@ -836,10 +837,27 @@ albedo_color = Color(0.5, 0.48, 0.47, 1)
 [sub_resource type="StandardMaterial3D" id="Mat_roof"]
 albedo_color = Color(0.78, 0.22, 0.2, 1)
 
+[sub_resource type="Theme" id="Theme_oa1go"]
+default_font = ExtResource("15_72rpf")
+
+[sub_resource type="Theme" id="Theme_lgwnu"]
+default_font = ExtResource("15_72rpf")
+
+[sub_resource type="Theme" id="Theme_tbmy8"]
+default_font = ExtResource("15_72rpf")
+default_font_size = 26
+
+[sub_resource type="Theme" id="Theme_jk1qb"]
+default_font = ExtResource("15_72rpf")
+
+[sub_resource type="Theme" id="Theme_5dd4i"]
+default_font = ExtResource("15_72rpf")
+
 [node name="LevelGrass" type="Node3D" unique_id=35128729]
 script = ExtResource("lvl")
-starting_money = 10000
+starting_money = 250
 waves = Array[ExtResource("wd")]([SubResource("Wave_1"), SubResource("Wave_2"), SubResource("Wave_3"), SubResource("Wave_4"), SubResource("Wave_5"), SubResource("Wave_6"), SubResource("Wave_7"), SubResource("Wave_8"), SubResource("Wave_9"), SubResource("Wave_10"), SubResource("Wave_11"), SubResource("Wave_12"), SubResource("Wave_13"), SubResource("Wave_14"), SubResource("Wave_15"), SubResource("Wave_16"), SubResource("Wave_17"), SubResource("Wave_18"), SubResource("Wave_19"), SubResource("Wave_20"), SubResource("Wave_21"), SubResource("Wave_22"), SubResource("Wave_23"), SubResource("Wave_24"), SubResource("Wave_25"), SubResource("Wave_26"), SubResource("Wave_27"), SubResource("Wave_28"), SubResource("Wave_29"), SubResource("Wave_30")])
+difficulty_hp_mult = 2.0
 path_clearance = 1.9
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1164734125]
@@ -993,6 +1011,7 @@ offset_top = 8.0
 offset_right = 700.0
 offset_bottom = 56.0
 mouse_filter = 2
+theme = SubResource("Theme_oa1go")
 theme_override_constants/separation = 36
 
 [node name="MoneyLabel" type="Label" parent="Hud/TopBar" unique_id=1376070572]
@@ -1028,6 +1047,7 @@ offset_top = 12.0
 offset_right = -16.0
 offset_bottom = 52.0
 grow_horizontal = 0
+theme = SubResource("Theme_lgwnu")
 text = "Menu"
 
 [node name="TowerBar" type="HBoxContainer" parent="Hud" unique_id=31328171]
@@ -1039,6 +1059,7 @@ offset_top = -88.0
 offset_right = 808.0
 offset_bottom = -16.0
 grow_vertical = 0
+theme = SubResource("Theme_tbmy8")
 theme_override_constants/separation = 8
 
 [node name="ArrowButton" type="Button" parent="Hud/TowerBar" unique_id=737829300]
@@ -1075,7 +1096,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Start Wave"
 
-[node name="SkipWaveButton" type="Button" parent="Hud/TowerBar"]
+[node name="SkipWaveButton" type="Button" parent="Hud/TowerBar" unique_id=2118925299]
 custom_minimum_size = Vector2(120, 72)
 layout_mode = 2
 tooltip_text = "Testing: end the current wave, or skip the next one"
@@ -1095,6 +1116,7 @@ offset_right = 450.0
 offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_jk1qb")
 theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 16
@@ -1116,6 +1138,7 @@ offset_right = 450.0
 offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_5dd4i")
 theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 16

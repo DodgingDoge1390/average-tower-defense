@@ -1,6 +1,5 @@
 extends Node3D
 
-
 signal wave_started
 signal tower_placed
 signal tower_rejected
@@ -26,7 +25,7 @@ var wave_running := false
 var wave_token := 0  
 var over := false
 
-func _ready() -> void:
+func _ready():
 	get_tree().paused = false
 	Game.reset(starting_money, castle_health)
 	Game.castle_damaged.connect(_on_castle_damaged)
@@ -38,30 +37,30 @@ func _ready() -> void:
 		castle.global_position = path.to_global(
 			path.curve.get_point_position(path.curve.point_count - 1))
 
-func _exit_tree() -> void:
+func _exit_tree():
 	if Game.castle_damaged.is_connected(_on_castle_damaged):
 		Game.castle_damaged.disconnect(_on_castle_damaged)
 	if Game.game_over.is_connected(_on_game_over):
 		Game.game_over.disconnect(_on_game_over)
 
-func _on_castle_damaged() -> void:
+func _on_castle_damaged():
 	castle_hit.emit()
 
-func _on_game_over() -> void:
+func _on_game_over():
 	over = true
 	_cancel_ghost()
 	game_lost.emit()
 	get_tree().paused = true
 
-func go_to_menu() -> void:
+func go_to_menu():
 	get_tree().paused = false
 	get_tree().change_scene_to_file(menu_scene)
 
-func _has_path() -> bool:
+func _has_path():
 	return path.curve != null and path.curve.point_count >= 2
 
 
-func begin_drag(scene: PackedScene) -> void:
+func begin_drag(scene: PackedScene):
 	if scene == null or over:
 		return
 	_cancel_ghost()
@@ -77,19 +76,19 @@ func begin_drag(scene: PackedScene) -> void:
 	var pos = mouse_to_ground(get_viewport().get_mouse_position())
 	ghost.global_position = pos if pos != null else Vector3(0, -50, 0)
 
-func _cancel_ghost() -> void:
+func _cancel_ghost():
 	if ghost:
 		ghost.queue_free()
 		ghost = null
 
-func _process(_d: float) -> void:
+func _process(_d: float):
 	if ghost:
 		var pos = mouse_to_ground(get_viewport().get_mouse_position())
 		if pos != null:
 			ghost.global_position = pos
 			ghost.set_valid(can_place(pos))
 
-func _input(event: InputEvent) -> void:
+func _input(event: InputEvent):
 	if ghost == null:
 		return
 	if (event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE) \
@@ -132,14 +131,14 @@ func can_place(pos: Vector3) -> bool:
 			return false
 	return true
 
-func start_wave() -> void:
+func start_wave():
 	if wave_running or over:
 		return
 	if waves.is_empty():
-		push_warning("This level has no waves. Add some in the Inspector (Waves).")
+		push_warning("This level has no waves.")
 		return
 	if not _has_path():
-		push_warning("Path3D needs at least 2 points. Draw the path first.")
+		push_warning("Path needs at least 2 points.")
 		return
 	wave_running = true
 	wave_token += 1

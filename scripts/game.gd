@@ -10,7 +10,7 @@ var money := 0
 var castle_health := 100
 var wave := 0
 
-func reset(starting_money: int, starting_health: int = 100) -> void:
+func reset(starting_money: int, starting_health: int = 100):
 	money = starting_money
 	castle_health = starting_health
 	wave = 0
@@ -18,7 +18,7 @@ func reset(starting_money: int, starting_health: int = 100) -> void:
 	health_changed.emit(castle_health)
 	wave_changed.emit(wave)
 
-func add_money(amount: int) -> void:
+func add_money(amount: int):
 	money += amount
 	money_changed.emit(money)
 
@@ -29,7 +29,7 @@ func spend(amount: int) -> bool:
 	money_changed.emit(money)
 	return true
 
-func damage_castle(amount: int) -> void:
+func damage_castle(amount: int):
 	if castle_health <= 0:
 		return
 	castle_health = maxi(0, castle_health - amount)
@@ -38,6 +38,6 @@ func damage_castle(amount: int) -> void:
 	if castle_health == 0:
 		game_over.emit()
 
-func next_wave() -> void:
+func next_wave():
 	wave += 1
 	wave_changed.emit(wave)

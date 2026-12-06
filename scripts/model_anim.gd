@@ -15,7 +15,7 @@ var _loop := ""
 var _death := ""
 var _warned := {}
 
-func _ready() -> void:
+func _ready():
 	if tint.a > 0.0:
 		_apply_tint(self)
 	player = find_child("AnimationPlayer", true, false) as AnimationPlayer
@@ -28,13 +28,13 @@ func _ready() -> void:
 		player.play(_loop)
 	player.animation_finished.connect(_on_finished)
 
-func on_hurt() -> void:
+func on_hurt():
 	_play_once(hurt_animation)
 
-func on_died() -> void:
+func on_died():
 	_play_once(death_animation)
 
-func on_attack() -> void:
+func on_attack():
 	_play_once(attack_animation)
 
 func _find(keyword: String) -> String:
@@ -54,7 +54,7 @@ func _find(keyword: String) -> String:
 		push_warning("%s: no animation matching '%s'. This model has: %s" % [who, keyword, names])
 	return ""
 
-func _play_once(keyword: String) -> void:
+func _play_once(keyword: String):
 	var n := _find(keyword)
 	if n == "" or n == _loop:
 		return
@@ -65,13 +65,13 @@ func _play_once(keyword: String) -> void:
 	player.get_animation(n).loop_mode = Animation.LOOP_NONE
 	player.play(n)
 
-func _on_finished(n: StringName) -> void:
+func _on_finished(n: StringName):
 	if n == _death:
 		return
 	if _loop != "":
 		player.play(_loop)
 
-func _apply_tint(n: Node) -> void:
+func _apply_tint(n: Node):
 	if n is MeshInstance3D:
 		var m := StandardMaterial3D.new()
 		m.albedo_color = tint

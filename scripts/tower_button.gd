@@ -3,7 +3,7 @@ extends Button
 signal picked(scene: PackedScene)
 @export var tower_scene: PackedScene
 
-func _ready() -> void:
+func _ready():
 	add_to_group("tower_buttons")
 	if tower_scene:
 		var t := tower_scene.instantiate() as Tower

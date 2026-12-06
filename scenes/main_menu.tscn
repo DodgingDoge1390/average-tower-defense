@@ -1,12 +1,21 @@
-[gd_scene load_steps=6 format=3 uid="uid://tk7lxclqhpo8"]
+[gd_scene format=3 uid="uid://tk7lxclqhpo8"]
 
-[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
-[ext_resource type="Texture2D" path="res://assets/level_grass.jpg" id="2_bg"]
-[ext_resource type="PackedScene" path="res://scenes/level_grass.tscn" id="3_grass"]
-[ext_resource type="PackedScene" path="res://scenes/level_volcano.tscn" id="4_volcano"]
-[ext_resource type="AudioStream" path="res://assets/sounds/Title_1_Done.wav" id="5_music"]
+[ext_resource type="Script" uid="uid://ve8dy72n3ae6" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://b5nu6r67k1prj" path="res://assets/level_grass.jpg" id="2_bg"]
+[ext_resource type="PackedScene" uid="uid://cokyiyfgig6ir" path="res://scenes/level_grass.tscn" id="3_grass"]
+[ext_resource type="PackedScene" uid="uid://bhvbxg3656vfm" path="res://scenes/level_volcano.tscn" id="4_volcano"]
+[ext_resource type="AudioStream" uid="uid://bkld6826in2v8" path="res://assets/sounds/Title_1_Done.wav" id="5_music"]
+[ext_resource type="FontFile" uid="uid://ds7e5og5t0v7p" path="res://assets/fonts/ThaleahFat.ttf" id="5_rtw2f"]
 
-[node name="MainMenu" type="Control"]
+[sub_resource type="LabelSettings" id="LabelSettings_72rpf"]
+font = ExtResource("5_rtw2f")
+font_size = 100
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_mgy21"]
+default_font = ExtResource("5_rtw2f")
+
+[node name="MainMenu" type="Control" unique_id=1025318306]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,7 +26,7 @@ script = ExtResource("1_menu")
 grass_level = ExtResource("3_grass")
 volcano_level = ExtResource("4_volcano")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=223554866]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,7 +37,7 @@ texture = ExtResource("2_bg")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Title" type="Label" parent="."]
+[node name="Title" type="Label" parent="." unique_id=1511905304]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -43,9 +52,10 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 14
 theme_override_font_sizes/font_size = 64
 text = "Average Tower Defense"
+label_settings = SubResource("LabelSettings_72rpf")
 horizontal_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1203471265]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -58,27 +68,28 @@ offset_right = 150.0
 offset_bottom = 140.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_mgy21")
 theme_override_constants/separation = 16
 
-[node name="GrassButton" type="Button" parent="VBoxContainer"]
+[node name="GrassButton" type="Button" parent="VBoxContainer" unique_id=1679261675]
 custom_minimum_size = Vector2(300, 60)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Grassland"
 
-[node name="VolcanoButton" type="Button" parent="VBoxContainer"]
+[node name="VolcanoButton" type="Button" parent="VBoxContainer" unique_id=2139490383]
 custom_minimum_size = Vector2(300, 60)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Volcano"
 
-[node name="QuitButton" type="Button" parent="VBoxContainer"]
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1512356822]
 custom_minimum_size = Vector2(300, 60)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Quit"
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=618082849]
 stream = ExtResource("5_music")
 autoplay = true
 

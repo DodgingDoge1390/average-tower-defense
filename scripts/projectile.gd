@@ -4,7 +4,7 @@ extends Node3D
 var target: Enemy
 var damage := 1.0
 
-func _process(delta: float) -> void:
+func _process(delta: float):
 	if not is_instance_valid(target) or target.dead:
 		queue_free()
 		return

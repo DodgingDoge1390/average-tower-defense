@@ -1,7 +1,6 @@
 extends Node3D
 class_name Tower
 
-
 signal fired
 
 @export var cost := 100
@@ -17,7 +16,7 @@ var targets: Array = []
 @onready var muzzle: Marker3D = $Muzzle
 @onready var ring: MeshInstance3D = $RangeRing
 
-func _ready() -> void:
+func _ready():
 	var shape := $RangeArea/CollisionShape3D.shape as SphereShape3D
 	if shape:
 		ring.scale = Vector3(shape.radius, 1, shape.radius)
@@ -25,27 +24,27 @@ func _ready() -> void:
 	area.area_entered.connect(_on_area_entered)
 	area.area_exited.connect(_on_area_exited)
 
-func _on_area_entered(a: Area3D) -> void:
+func _on_area_entered(a: Area3D):
 	if a.get_parent() is Enemy:
 		targets.append(a.get_parent())
 
-func _on_area_exited(a: Area3D) -> void:
+func _on_area_exited(a: Area3D):
 	targets.erase(a.get_parent())
 
-func activate() -> void:
+func activate():
 	active = true
 	ring.visible = false
 	add_to_group("towers")
 
-func show_ring(on: bool) -> void:
+func show_ring(on: bool):
 	ring.visible = on
 
-func set_valid(ok: bool) -> void:
+func set_valid(ok: bool):
 	var m := ring.get_surface_override_material(0) as StandardMaterial3D
 	if m:
 		m.albedo_color = Color(0.2, 1, 0.2, 0.3) if ok else Color(1, 0.2, 0.2, 0.3)
 
-func _process(delta: float) -> void:
+func _process(delta: float):
 	if not active:
 		return
 	cooldown -= delta
@@ -74,7 +73,7 @@ func _best_target() -> Enemy:
 	targets = alive
 	return best
 
-func _fire(t: Enemy) -> void:
+func _fire(t: Enemy):
 	fired.emit()
 	if projectile_scene:
 		var p = projectile_scene.instantiate()

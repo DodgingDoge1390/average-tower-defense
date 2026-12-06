@@ -6,7 +6,7 @@ extends CanvasLayer
 @onready var health_label: Label = %HealthLabel
 @onready var wave_label: Label = %WaveLabel
 
-func _ready() -> void:
+func _ready():
 	Game.money_changed.connect(_on_money)
 	Game.health_changed.connect(_on_health)
 	Game.wave_changed.connect(_on_wave)
@@ -14,16 +14,16 @@ func _ready() -> void:
 	_on_health(Game.castle_health)
 	_on_wave(Game.wave)
 
-func _exit_tree() -> void:
+func _exit_tree():
 	Game.money_changed.disconnect(_on_money)
 	Game.health_changed.disconnect(_on_health)
 	Game.wave_changed.disconnect(_on_wave)
 
-func _on_money(v: int) -> void:
+func _on_money(v: int):
 	money_label.text = "$ %d" % v
 
-func _on_health(v: int) -> void:
+func _on_health(v: int):
 	health_label.text = "Castle: %d" % v
 
-func _on_wave(v: int) -> void:
+func _on_wave(v: int):
 	wave_label.text = "Wave %d / %d" % [v, final_wave]
