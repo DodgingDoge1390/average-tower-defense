@@ -13,6 +13,7 @@ config_version=5
 config/name="AverageTowerDefense"
 run/main_scene="uid://tk7lxclqhpo8"
 config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="uid://b7vq4xnpt7poq"
 
 [autoload]
 

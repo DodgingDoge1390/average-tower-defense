@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://cokyiyfgig6ir"]
 
+[ext_resource type="PackedScene" uid="uid://d3qsis546unpk" path="res://assets/models/castle/Castle.glb" id="10_0tqnm"]
 [ext_resource type="FontFile" uid="uid://ds7e5og5t0v7p" path="res://assets/fonts/ThaleahFat.ttf" id="15_72rpf"]
 [ext_resource type="Script" uid="uid://d1r2l2q6s6yjr" path="res://scripts/tower_button.gd" id="btn"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/black_enemy.tscn" id="e_black"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/blue_enemy.tscn" id="e_blue"]
+[ext_resource type="PackedScene" uid="uid://sfqp5127sbau" path="res://scenes/enemies/blue_enemy.tscn" id="e_blue"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/boss_enemy.tscn" id="e_boss"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/purple_enemy.tscn" id="e_purple"]
+[ext_resource type="PackedScene" uid="uid://g3fdl04dq0ld" path="res://scenes/enemies/purple_enemy.tscn" id="e_purple"]
 [ext_resource type="PackedScene" uid="uid://bgnncgcs6d16c" path="res://scenes/enemies/red_enemy.tscn" id="e_red"]
 [ext_resource type="Script" uid="uid://ei8x8ervmp7a" path="res://scripts/hud.gd" id="hud"]
 [ext_resource type="Script" uid="uid://cv4qg5ytrcso4" path="res://scripts/level.gd" id="lvl"]
@@ -15,7 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://b1dwghcjpowp1" path="res://assets/sounds/placing_tower.wav" id="s_place"]
 [ext_resource type="AudioStream" uid="uid://e5rolq4x8tsd" path="res://assets/sounds/Victory_1.wav" id="s_win"]
 [ext_resource type="Texture2D" uid="uid://b5nu6r67k1prj" path="res://assets/level_grass.jpg" id="tex"]
-[ext_resource type="PackedScene" path="res://scenes/towers/arrow_tower.tscn" id="t_arrow"]
+[ext_resource type="PackedScene" uid="uid://d2did4nf5hyk3" path="res://scenes/towers/arrow_tower.tscn" id="t_arrow"]
 [ext_resource type="PackedScene" path="res://scenes/towers/fire_tower.tscn" id="t_fire"]
 [ext_resource type="PackedScene" path="res://scenes/towers/juggernaut_tower.tscn" id="t_jug"]
 [ext_resource type="PackedScene" path="res://scenes/towers/wizard_tower.tscn" id="t_wizard"]
@@ -831,12 +832,6 @@ uv1_scale = Vector3(0.12, 0.12, 0.12)
 uv1_triplanar = true
 uv1_world_triplanar = true
 
-[sub_resource type="StandardMaterial3D" id="Mat_stone"]
-albedo_color = Color(0.5, 0.48, 0.47, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_roof"]
-albedo_color = Color(0.78, 0.22, 0.2, 1)
-
 [sub_resource type="Theme" id="Theme_oa1go"]
 default_font = ExtResource("15_72rpf")
 
@@ -861,7 +856,7 @@ difficulty_hp_mult = 2.0
 path_clearance = 1.9
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1164734125]
-transform = Transform3D(1, 0, 0, 0, 0.5, 0.8660254, 0, -0.8660254, 0.5, 0, 20, 11.547005)
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 20, 11.547005)
 projection = 1
 current = true
 size = 18.0
@@ -874,6 +869,7 @@ shadow_enabled = true
 environment = SubResource("Env")
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=316401512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.060617447, 0, 0)
 mesh = SubResource("PlaneMesh_ground")
 surface_material_override/0 = SubResource("Mat_ground")
 
@@ -913,75 +909,9 @@ path_joined = false
 material = SubResource("Road_mat")
 
 [node name="Castle" type="Node3D" parent="." unique_id=1719475485]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
 
-[node name="Placeholder" type="Node3D" parent="Castle" unique_id=1033874121]
-
-[node name="Keep" type="CSGBox3D" parent="Castle/Placeholder" unique_id=822177024]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
-size = Vector3(2.1, 1.5, 2.1)
-material = SubResource("Mat_stone")
-
-[node name="Tower1" type="CSGCylinder3D" parent="Castle/Placeholder" unique_id=227832646]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 1.1, -1.05)
-radius = 0.42
-height = 2.2
-sides = 12
-material = SubResource("Mat_stone")
-
-[node name="Roof1" type="CSGCylinder3D" parent="Castle/Placeholder" unique_id=1129218114]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 2.6, -1.05)
-radius = 0.55
-height = 0.8
-sides = 12
-cone = true
-material = SubResource("Mat_roof")
-
-[node name="Tower2" type="CSGCylinder3D" parent="Castle/Placeholder" unique_id=774664049]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 1.1, -1.05)
-radius = 0.42
-height = 2.2
-sides = 12
-material = SubResource("Mat_stone")
-
-[node name="Roof2" type="CSGCylinder3D" parent="Castle/Placeholder" unique_id=835602572]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 2.6, -1.05)
-radius = 0.55
-height = 0.8
-sides = 12
-cone = true
-material = SubResource("Mat_roof")
-
-[node name="Tower3" type="CSGCylinder3D" parent="Castle/Placeholder" unique_id=1250870513]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 1.1, 1.05)
-radius = 0.42
-height = 2.2
-sides = 12
-material = SubResource("Mat_stone")
-
-[node name="Roof3" type="CSGCylinder3D" parent="Castle/Placeholder" unique_id=793206011]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 2.6, 1.05)
-radius = 0.55
-height = 0.8
-sides = 12
-cone = true
-material = SubResource("Mat_roof")
-
-[node name="Tower4" type="CSGCylinder3D" parent="Castle/Placeholder" unique_id=752396604]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 1.1, 1.05)
-radius = 0.42
-height = 2.2
-sides = 12
-material = SubResource("Mat_stone")
-
-[node name="Roof4" type="CSGCylinder3D" parent="Castle/Placeholder" unique_id=1155212489]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 2.6, 1.05)
-radius = 0.55
-height = 0.8
-sides = 12
-cone = true
-material = SubResource("Mat_roof")
-
-[node name="Decor" type="Node3D" parent="." unique_id=1553133063]
+[node name="castle" parent="Castle" unique_id=1143698000 instance=ExtResource("10_0tqnm")]
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=530340163]
 stream = ExtResource("s_music")
